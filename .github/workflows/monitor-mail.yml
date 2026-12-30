@@ -36,7 +36,7 @@ jobs:
               key=hashlib.pbkdf2_hmac('sha256',os.environ['MAIL_PASS'].encode(),raw[:16],600000,32)
               payload=json.loads(zlib.decompress(AESGCM(key).decrypt(raw[16:28],raw[28:],b'comfypetys-monitor-v1')))
               destinos={x.strip().lower() for x in payload['para'].split(',')}
-              permitidos={'gaston@comfypetys.com','cobranzas@comfypetys.com','francoduarte3110@gmail.com'}
+              permitidos={'gaston@comfypetys.com','cobranzas@comfypetys.com','francoduarte3110@gmail.com','carolina.segh@gmail.com'}
               if not destinos or not destinos <= permitidos: raise ValueError('Destinatario no permitido')
               msg=EmailMessage();msg['From']='ChatGPT · ComfyPetys <'+os.environ['MAIL_USER']+'>';msg['To']=payload['para'];msg['Subject']=payload['asunto'];msg.set_content(payload['cuerpo'])
               with smtplib.SMTP(os.environ['MAIL_SERVER'],int(os.environ['MAIL_PORT']),timeout=40) as s:
